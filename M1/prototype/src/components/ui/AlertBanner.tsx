@@ -25,8 +25,8 @@ export function AlertBanner({
 
   return (
     <div className={`alert alert-${variant}`} role="status">
-      <Icon size={18} style={{ flexShrink: 0, marginTop: 2 }} />
-      <div className="stack-sm" style={{ gap: '0.15rem' }}>
+      <Icon size={18} className="alert-icon" aria-hidden="true" />
+      <div className="alert-body">
         {title && <strong>{title}</strong>}
         <div>{children}</div>
       </div>

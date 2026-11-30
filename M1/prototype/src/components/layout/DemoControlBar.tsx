@@ -23,7 +23,7 @@ export function DemoControlBar() {
       <div className="container demo-bar-inner">
         <div className="demo-bar-group">
           <UserCheck size={14} aria-hidden="true" />
-          <span>SSO Persona:</span>
+          <span>Demo persona:</span>
           <select
             aria-label="Switch University SSO user"
             className="demo-select"
@@ -47,7 +47,7 @@ export function DemoControlBar() {
 
         <div className="demo-bar-group">
           <Clock size={14} aria-hidden="true" />
-          <span>Sim Clock: {formatDateTime(simulatedNow)}</span>
+          <span>Demo clock: {formatDateTime(simulatedNow)}</span>
           <button
             type="button"
             className="demo-btn"
@@ -68,10 +68,8 @@ export function DemoControlBar() {
             onClick={resetPrototypeData}
             title="Reset prototype seed data"
           >
-            <span className="row" style={{ gap: '0.25rem' }}>
-              <RotateCcw size={12} aria-hidden="true" />
-              Reset
-            </span>
+            <RotateCcw size={12} aria-hidden="true" />
+            Reset
           </button>
         </div>
       </div>

@@ -6,54 +6,64 @@
 
 :root {
   /* Brand & Accent */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-soft: #eff6ff;
-  --color-primary-text: #1e40af;
+  --color-primary: #2f5d8a;
+  --color-primary-hover: #264d73;
+  --color-primary-soft: #eef3f8;
+  --color-primary-text: #22476b;
+  --color-on-primary: #ffffff;
 
   /* Surfaces & Text */
-  --color-bg: #f8fafc;
+  --color-bg: #f6f6f4;
   --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
-  --color-text-subtle: #64748b;
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
+  --color-surface-muted: #efefec;
+  --color-text: #1c1f23;
+  --color-text-muted: #50565e;
+  --color-text-subtle: #6b7178;
+  --color-border: #e3e3df;
+  --color-border-strong: #cfcfca;
 
   /* Semantic / Status Colors (SRS R02, R05, R08, R10) */
-  --status-available-bg: #ecfdf5;
-  --status-available-text: #065f46;
-  --status-available-border: #a7f3d0;
+  --status-available-bg: #eef4ee;
+  --status-available-text: #2f5f3a;
+  --status-available-border: #cfdfd0;
 
-  --status-reserved-bg: #fffbeb;
-  --status-reserved-text: #92400e;
-  --status-reserved-border: #fde68a;
+  --status-reserved-bg: #f8f3e6;
+  --status-reserved-text: #7a5a14;
+  --status-reserved-border: #e6d9b4;
 
-  --status-checked-out-bg: #eff6ff;
-  --status-checked-out-text: #1e40af;
-  --status-checked-out-border: #bfdbfe;
+  --status-checked-out-bg: #eaf0f6;
+  --status-checked-out-text: #284d73;
+  --status-checked-out-border: #c8d6e5;
 
-  --status-repairs-bg: #fff7ed;
-  --status-repairs-text: #9a3412;
-  --status-repairs-border: #fed7aa;
+  --status-repairs-bg: #f7eee6;
+  --status-repairs-text: #8a4a1c;
+  --status-repairs-border: #e5cfbb;
 
-  --status-overdue-bg: #fef2f2;
-  --status-overdue-text: #991b1b;
-  --status-overdue-border: #fecaca;
+  --status-overdue-bg: #f7ecec;
+  --status-overdue-text: #8a2d2d;
+  --status-overdue-border: #e5c7c7;
 
-  --status-neutral-bg: #f1f5f9;
-  --status-neutral-text: #475569;
-  --status-neutral-border: #cbd5e1;
+  --status-neutral-bg: #efefec;
+  --status-neutral-text: #4a4f56;
+  --status-neutral-border: #d6d6d1;
 
   /* Danger / Warning / Success Actions */
-  --color-danger: #dc2626;
-  --color-danger-hover: #b91c1c;
-  --color-success: #16a34a;
-  --color-warning: #d97706;
+  --color-danger: #b3382f;
+  --color-danger-hover: #962e26;
+  --color-success: #3d7a4a;
+  --color-warning: #a6711b;
+
+  /* Demo control strip (prototype tooling, not part of the product UI) */
+  --demo-bg: #e8e8e4;
+  --demo-text: #3a3f45;
+  --demo-border: #cfcfca;
+  --demo-control-bg: #f6f6f4;
+
+  /* Overlay */
+  --color-overlay: rgba(28, 31, 35, 0.4);
 
   /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --text-xs: 0.75rem;
@@ -61,7 +71,7 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
+  --text-2xl: 1.625rem;
 
   /* Spacing Scale */
   --space-1: 0.25rem;
@@ -73,15 +83,20 @@
   --space-8: 2rem;
 
   /* Shape & Elevation */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --radius-pill: 9999px;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-sm: none;
+  --shadow-md: 0 4px 16px rgba(28, 31, 35, 0.12);
+
+  /* Controls */
+  --control-height: 2.25rem;
+  --control-height-sm: 1.75rem;
+  --transition-fast: 120ms ease;
 
   /* Layout */
   --container-max: 1240px;
-  --nav-height: 60px;
+  --nav-height: 56px;
 }

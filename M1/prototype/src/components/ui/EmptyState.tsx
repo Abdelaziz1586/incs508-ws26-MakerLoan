@@ -8,10 +8,10 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
-    <div className="empty-state stack-sm" style={{ alignItems: 'center' }}>
+    <div className="empty-state stack-sm">
       <strong>{title}</strong>
       {description && <p className="text-sm">{description}</p>}
-      {action && <div style={{ marginTop: 'var(--space-2)' }}>{action}</div>}
+      {action && <div className="empty-state-action">{action}</div>}
     </div>
   );
 }

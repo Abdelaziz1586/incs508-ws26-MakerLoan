@@ -153,7 +153,7 @@ export function CheckOutPanel() {
                     const eq = equipment.find((e) => e.id === r.equipmentId);
                     return (
                       <option key={r.id} value={r.id}>
-                        {b?.name} ({b?.universityId}) — {eq?.name} [{eq?.assetTag}] — pickup{' '}
+                        {b?.name} ({b?.universityId}) · {eq?.name} [{eq?.assetTag}] · pickup{' '}
                         {formatDateTime(r.pickupDate)}, return {formatDateTime(r.returnDate)}
                       </option>
                     );
@@ -176,7 +176,7 @@ export function CheckOutPanel() {
                   <option value="">Select a borrower</option>
                   {users.map((u) => (
                     <option key={u.id} value={u.id}>
-                      {u.name} ({u.universityId}) — {ROLE_LABELS[u.role]}
+                      {u.name} ({u.universityId}) · {ROLE_LABELS[u.role]}
                     </option>
                   ))}
                 </select>
@@ -191,7 +191,7 @@ export function CheckOutPanel() {
                   <option value="">Select available equipment</option>
                   {availableItems.map((e) => (
                     <option key={e.id} value={e.id}>
-                      {e.name} [{e.assetTag}] — {e.category}
+                      {e.name} [{e.assetTag}] · {e.category}
                     </option>
                   ))}
                 </select>
