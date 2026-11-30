@@ -113,3 +113,22 @@ All team members and AI coding agents contributing to this repository must log e
 - Reviewed all three Markdown files directly to confirm formatting consistency, accurate file paths, and matching rules across `CLAUDE.md`, `AGENTS.md`, and `AI-USE.md`.
 
 ---
+
+# AI Usage Record
+
+| **Date** | `2026-11-30` |
+|---|---|
+| **Student** | `Youssef` |
+| **Tool** | `Antigravity (Gemini 4 Hydrogen)` |
+| **Related Requirement** | `Project Governance & Documentation (AGENTS.md, CLAUDE.md)` |
+
+### Prompt
+
+> Add the AGENTS.md and CLAUDE.md the rule of NEVER touching the `SRS.md` so that it's basically marked as a READONLY file
+
+### Verification, Testing & Modifications
+
+- Updated Section 1 (`Project Context & Requirements`) in both `AGENTS.md` and `CLAUDE.md` to mark `M1/SRS.md` as `(READ-ONLY)` and add a strict rule prohibiting editing, overwriting, reformatting, appending to, or deleting `M1/SRS.md`.
+- Read back lines 1–20 of both `AGENTS.md` and `CLAUDE.md` after editing to verify the rule is identical and formatted properly in both files.
+
+---

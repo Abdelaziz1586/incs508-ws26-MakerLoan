@@ -6,7 +6,8 @@ This document defines the shared conventions for **all developers and AI coding 
 
 ## 1. Project Context & Requirements (`M1/SRS.md`)
 
-- **Requirements Source of Truth:** `M1/SRS.md` (Features **F1–F5**, Requirements **R01–R15**).
+- **Requirements Source of Truth (READ-ONLY):** `M1/SRS.md` (Features **F1–F5**, Requirements **R01–R15**).
+  - **STRICT RULE — NEVER MODIFY `M1/SRS.md`:** Treat `M1/SRS.md` as a **strictly READ-ONLY** document. Never edit, overwrite, reformat, append to, or delete `M1/SRS.md` under any circumstances unless the user explicitly overrides this rule.
 - **Prototype Location:** `M1/prototype/` (frontend-only React + TypeScript + Vite).
 - **R15 Budget / Licensing Constraint:** Only use open-source, zero-license-cost dependencies (currently `react`, `react-dom`, `react-router-dom`, `lucide-react`, `vite`, `typescript`, `oxlint`). Never introduce paid libraries or proprietary SDKs.
 - **R06 Authentication Constraint:** Authentication must simulate the University Identity Management Service (SSO). Never add local password inputs or store passwords in state or `localStorage`.
