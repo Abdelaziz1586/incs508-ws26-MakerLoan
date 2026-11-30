@@ -52,3 +52,17 @@
 | **R10** | F4 | FR | The system shall automatically change the loan status to Overdue if the borrower does not return the item by the scheduled return date and time. | BG1, Overdue equipment tracking problem | My Loans page, Loan status. |
 | **R11** | F4 | FR | The system shall send a notification through the university's notification interface to remind borrowers 24 hours before their return deadline and every day after the deadline if the item has not been returned. | Manual follow-up problem | Notifications panel, Return reminders. |
 | **R12** | F4 | NFR | The system shall update any changes in equipment status in the catalogue within 3 seconds under normal load so users can check the current availability of items. | BG1, BG2 | Catalogue page, Equipment availability status. |
+
+
+### F4 - Safety briefing and eligibility enforcement
+
+- **Description:** When a borrower tries to reserve or check out safety-restricted equipment, the system first checks if they have valid safety clearance. If not, the request is blocked. This ensures that only qualified borrowers can use dangerous equipment.
+- **Case Traceability:**
+  - Safety briefing and equipment eligibility rules.
+  - University hosting and financial budget constraints.
+
+| Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R13** | F5 | FR | The system shall block any reservation or check-out attempt made by a borrower if they do not have an active safety briefing clearance for the corresponding safety-restricted equipment category. | Safety briefing and equipment eligibility rules. | Equipment page, reservation page and safety clearance warning message. |
+| **R14** | F5 | FR | The system shall allow authorized staff or safety officers to record or revoke a borrower's safety briefing clearance for specific equipment categories. | Occupational safety and staff responsibilities. | Staff dashboard, borrower profile and safety clearance management page. |
+| **R15** | F5 | C | The system shall be hosted on university IT-approved infrastructure using open-source or zero-license-cost software components to remain within the allocated financial budget. | University hosting and financial budget constraints. | Deployment configuration and software dependencies. |
