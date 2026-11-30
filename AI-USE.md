@@ -132,3 +132,27 @@ All team members and AI coding agents contributing to this repository must log e
 - Read back lines 1–20 of both `AGENTS.md` and `CLAUDE.md` after editing to verify the rule is identical and formatted properly in both files.
 
 ---
+
+# AI Usage Record
+
+| **Date** | `2026-11-30` |
+|---|---|
+| **Student** | `Kareem` |
+| **Tool** | `Claude Code (Claude Sonnet 5.5)` |
+| **Related Requirement** | `F3–F5 / R07–R15, plus shared styling pass` |
+
+### Prompt
+
+> execute this, don't push, just commit and give me the report.
+>
+> (Attached: TRACK-B-EXECUTION.md, the Track B execution spec covering the Loan Desk, overdue monitor, notifications, safety clearances and a light design pass.)
+
+### Verification, Testing & Modifications
+
+- Built the loan desk (check-out, check-in, repairs), the overdue monitor hook, My Loans, Notifications and Safety Clearances pages, then the shared styling pass.
+- After the final edit, `npm run build` and `npm run lint` both exited 0 with no warnings or errors. Checks run: no "Skeleton Page" or "TODO" text in my pages, `validateBorrowEligibility` used in the loan desk, no `Date.now` or `new Date()` in `src/features`, no `Inter` or `#2563eb` in tokens, no `style={` in `src/components/ui`, no new CSS or package files, `M1/SRS.md` unchanged.
+- Browser checks were not run because the Chrome extension was not connected. The overdue and reminder logic was checked by reasoning against the seed data only.
+- The `unslop` and `frontend-design` skills could not be installed (the install command was blocked), so I did the text cleanup by hand: replaced em dashes in select labels and kept requirement IDs out of UI text.
+- Shared styling files changed in the design pass, so Youssef should recheck his pages: `src/styles/tokens.css`, `ui.css`, `layout.css`, `src/components/ui/AlertBanner.tsx`, `EmptyState.tsx`, and `DemoControlBar.tsx`.
+
+---
