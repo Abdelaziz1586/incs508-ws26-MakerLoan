@@ -118,7 +118,7 @@ All team members and AI coding agents contributing to this repository must log e
 
 | **Date** | `2026-11-30` |
 |---|---|
-| **Student** | `Youssef` |
+| **Student** | `Abdelaziz` |
 | **Tool** | `Antigravity (Gemini 4 Hydrogen)` |
 | **Related Requirement** | `Project Governance & Documentation (AGENTS.md, CLAUDE.md)` |
 
