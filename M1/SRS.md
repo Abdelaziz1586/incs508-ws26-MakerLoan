@@ -54,7 +54,7 @@
 | **R12** | F4 | NFR | The system shall update any changes in equipment status in the catalogue within 3 seconds under normal load so users can check the current availability of items. | BG1, BG2 | Catalogue page, Equipment availability status. |
 
 
-### F4 - Safety briefing and eligibility enforcement
+### F5 - Safety briefing and eligibility enforcement
 
 - **Description:** When a borrower tries to reserve or check out safety-restricted equipment, the system first checks if they have valid safety clearance. If not, the request is blocked. This ensures that only qualified borrowers can use dangerous equipment.
 - **Case Traceability:**
