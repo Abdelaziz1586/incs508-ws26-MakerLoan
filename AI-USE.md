@@ -1,0 +1,115 @@
+# AI Usage Log — MakerLoan (`incs508-ws26-MakerLoan`)
+
+All team members and AI coding agents contributing to this repository must log every AI-assisted task below using the **exact template** provided. Append new records chronologically at the bottom of this file.
+
+## Template (Copy for Every New Entry)
+
+---
+
+# AI Usage Record
+
+| **Date** | `YYYY-MM-DD` |
+|---|---|
+| **Student** | `<Student Name>` |
+| **Tool** | `<AI Tool>` |
+| **Related Requirement** | `<REQ-ID>` |
+
+### Prompt
+
+> <Prompt text>
+
+### Verification, Testing & Modifications
+
+<Describe how the output was reviewed, verified, tested, modified, and incorporated into the final work.>
+
+---
+
+## Recorded Entries
+
+---
+
+# AI Usage Record
+
+| **Date** | `2026-11-30` |
+|---|---|
+| **Student** | `Youssef` |
+| **Tool** | `Antigravity (Gemini 4 Hydrogen)` |
+| **Related Requirement** | `F1–F5 / R01–R15 (Prototype Foundation, Centralized Styling & Concurrent Split)` |
+
+### Prompt
+
+> You're going to create a simple prototype (frontend only using React + Typescript/Vite) that will satisfy and fulfil all of the features/requirements in the M1/SRS.md
+>
+> First create a folder called `prototype` inside of `M1` and initialise a React project
+>
+> Analyze the SRS deeply and have a very good understanding
+>
+> Don't work on the whole SRS prototype yet, me and my friend are gonna work and finish it together, what I want you to do rn is make a base that will not make us have conflicts in our work/styling of the pages
+>
+> I want everything to be centralized so if we want to change the styles of the pages we can do so easily with no over-engineering/large modifications
+>
+> Then split the tasks of this prototype, who works on what feature and requirements, me and my friend Kareem are working on it
+>
+> Split it so we can both work concurrently with no issues
+
+### Verification, Testing & Modifications
+
+- Reviewed `M1/SRS.md` (`F1–F5`, `R01–R15`) and scaffolded `M1/prototype` with React, TypeScript, Vite, `react-router-dom`, and `lucide-react` (open-source, zero-license-cost dependencies satisfying `R15`).
+- Created centralized design tokens (`src/styles/tokens.css`), layout utilities including `.catalogue-grid` for `R03` (`src/styles/layout.css`), UI styling (`src/styles/ui.css`), and shared UI primitives (`src/components/ui/`).
+- Defined shared contracts (`src/types/domain.ts`), seed scenarios (`src/data/seedData.ts`), shared eligibility logic (`src/utils/eligibility.ts`), `localStorage`-backed context (`src/context/MakerLoanContext.tsx` & `src/context/useMakerLoan.ts`), pre-wired routes (`src/app/routes.ts`, `src/App.tsx`), app shell with SSO persona switcher and simulated clock (`src/components/layout/`), and `M1/prototype/COLLABORATION_SPLIT.md`.
+- Modified context exports by extracting `useMakerLoan` into `src/context/useMakerLoan.ts` to eliminate an `oxlint` Fast Refresh warning, and removed unused Vite template assets.
+- Verified with `npm run build` (`tsc -b && vite build`), `npm run lint` (`oxlint`: 0 warnings, 0 errors across 31 files), and `npx vite --port 5179` (`HTTP 200`).
+
+---
+
+# AI Usage Record
+
+| **Date** | `2026-11-30` |
+|---|---|
+| **Student** | `Youssef` |
+| **Tool** | `Antigravity (Gemini 4 Hydrogen)` |
+| **Related Requirement** | `F1 (R01, R02, R03), F2 (R04, R05, R06), R09, R12, R13` |
+
+### Prompt
+
+> Finish Youssef's tasks and make sure everything is 100% correct
+
+### Verification, Testing & Modifications
+
+- Implemented Youssef's feature modules strictly within `src/features/auth/`, `src/features/catalogue/`, and `src/features/reservations/`:
+  - `LoginPage.tsx` (`R06`): Simulated University Identity Management SSO lookup and quick-select accounts with zero password inputs or storage, plus redirect preservation.
+  - `CataloguePage.tsx` & `EquipmentCard.tsx` (`R01`, `R02`, `R03`, `R12`): Search and filtering by category, take-home policy (`Take-Home` / `Maker-Space Only`), and availability status (`Available`, `Reserved`, `Checked-out`, `Undergoing-repairs`), showing expected return dates for checked-out items and responsive grid columns.
+  - `EquipmentDetailPage.tsx` (`R02`, `R04`, `R09`, `R13`): Reservation pickup/return form gated behind SSO, enforcing role max loan duration (`R04`), overdue borrowing blocks (`R09`), and safety clearance blocks (`R13`) via `validateBorrowEligibility()`, with live catalogue state updates (`R12`).
+  - `MyReservationsPage.tsx` & `useReservationAutoExpiry.ts` (`R04`, `R05`): Status tabs, 24-hour pickup hold countdown, borrower cancellation, and automatic expiration of reservations uncollected 24 hours past scheduled pickup time.
+- Modified `.card` in `src/styles/ui.css` to add `min-width: 0` preventing grid overflow on `360–420px` mobile screens, replaced `Date.now()` with a deterministic ID generator to fix an `oxlint` purity warning, and added a `Sync to Current Time` button when the simulated clock jumps ahead.
+- Verified via `npm run build` (`0` errors), `npm run lint` (`oxlint`: `0` warnings, `0` errors across 32 files), and automated live browser testing on `http://localhost:5173/` covering desktop (`1280x800`, 4 columns), mobile (`375x812`, 1 column, `scrollWidth <= 375`), filtering, SSO login without passwords, reservation creation/cancellation, role max-loan rejection, `R13`/`R09` blocks, and `+24h` Sim Clock auto-expiry (`R05`).
+
+---
+
+# AI Usage Record
+
+| **Date** | `2026-11-30` |
+|---|---|
+| **Student** | `Youssef` |
+| **Tool** | `Antigravity (Gemini 4 Hydrogen)` |
+| **Related Requirement** | `Project Governance & Documentation (AI-USE.md, CLAUDE.md, AGENTS.md)` |
+
+### Prompt
+
+> Great, now prepare the `AI-USE.md`
+>
+> [AI Usage Record template]
+>
+> Add this in the `AI-USE.md` so other people also follow it, including you
+>
+> After that, add the prompts of the work of this chat in the `AI-USE.md` file following the format above
+>
+> Make CLAUDE.md and AGENTS.md so all people/agents work in the same way, make sure you include the log of `AI-USE.md` there too
+
+### Verification, Testing & Modifications
+
+- Populated `AI-USE.md` at the repository root with the standardized `AI Usage Record` template and logged all prompts and verified outputs from this session.
+- Created unified workspace guidelines in `CLAUDE.md` and `AGENTS.md` covering `M1/SRS.md` traceability, centralized styling rules, Youssef/Kareem conflict-free feature ownership, TypeScript/lint verification checks, and the mandatory `AI-USE.md` logging policy and template.
+- Reviewed all three Markdown files directly to confirm formatting consistency, accurate file paths, and matching rules across `CLAUDE.md`, `AGENTS.md`, and `AI-USE.md`.
+
+---
