@@ -1,39 +1,83 @@
-import { AlertBanner, Card, PageHeader } from '../../components/ui';
+import { Link } from 'react-router-dom';
+import { Button, EmptyState, PageHeader } from '../../components/ui';
+import { ROUTES } from '../../app/routes';
 import { useMakerLoan } from '../../context/useMakerLoan';
+import { formatDateTime } from '../../utils/dates';
 
 /**
  * OWNER: Kareem
  * FEATURE: F4 — University Notification Interface & Return Reminders (R11)
  */
 export function NotificationsPage() {
-  const { currentUser, notifications } = useMakerLoan();
-  const userNotifications = currentUser
-    ? notifications.filter((n) => n.userId === currentUser.id)
-    : [];
+  const { currentUser, notifications, setNotifications } = useMakerLoan();
+
+  const subtitle = 'Reminders delivered through the university notification service.';
+
+  if (!currentUser) {
+    return (
+      <div className="stack-lg">
+        <PageHeader title="Notifications" subtitle={subtitle} />
+        <EmptyState
+          title="Sign in to see notifications"
+          description="Notifications are sent to your university account."
+          action={<Link to={ROUTES.login} className="btn btn-primary btn-md">Sign in</Link>}
+        />
+      </div>
+    );
+  }
+
+  const mine = notifications
+    .filter((n) => n.userId === currentUser.id)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const unreadCount = mine.filter((n) => !n.read).length;
+
+  const markRead = (id: string) => {
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
+  };
+
+  const markAllRead = () => {
+    setNotifications((prev) =>
+      prev.map((n) => (n.userId === currentUser.id && !n.read ? { ...n, read: true } : n)),
+    );
+  };
 
   return (
     <div className="stack-lg">
       <PageHeader
         title="Notifications"
-        subtitle="University notification interface for 24-hour pre-deadline and daily overdue reminders."
+        subtitle={subtitle}
+        actions={
+          unreadCount > 0 ? (
+            <Button variant="secondary" onClick={markAllRead}>
+              Mark all as read
+            </Button>
+          ) : undefined
+        }
       />
 
-      <AlertBanner variant="info" title="Skeleton Page — Ready for Implementation (Kareem)">
-        Currently {userNotifications.length} notification(s) for{' '}
-        {currentUser ? currentUser.name : 'guest'}. The unread badge in the top navbar updates
-        automatically from <code>useMakerLoan().notifications</code>.
-      </AlertBanner>
-
-      <Card title="TODO Checklist (R11)">
-        <ul className="stack-sm text-sm">
-          <li>Render notifications list with unread highlight, timestamp, and mark-as-read action.</li>
-          <li>
-            In <code>useOverdueMonitor.ts</code>, create a 24h-before reminder when{' '}
-            <code>0 &lt; hoursUntilDue &lt;= 24</code> and daily reminders every 24h after due date.
-          </li>
-          <li>Use <code>dedupeKey</code> so reminders do not duplicate on re-render.</li>
+      {mine.length === 0 ? (
+        <EmptyState title="No notifications" description="Return reminders appear here." />
+      ) : (
+        <ul className="notification-list">
+          {mine.map((n) => (
+            <li
+              key={n.id}
+              className={`notification-item ${n.read ? '' : 'notification-item--unread'}`.trim()}
+            >
+              <div className="stack-sm">
+                <strong>{n.title}</strong>
+                <p className="text-sm">{n.message}</p>
+                <span className="text-xs text-muted">{formatDateTime(n.createdAt)}</span>
+              </div>
+              {!n.read && (
+                <Button size="sm" variant="secondary" onClick={() => markRead(n.id)}>
+                  Mark as read
+                </Button>
+              )}
+            </li>
+          ))}
         </ul>
-      </Card>
+      )}
     </div>
   );
 }
