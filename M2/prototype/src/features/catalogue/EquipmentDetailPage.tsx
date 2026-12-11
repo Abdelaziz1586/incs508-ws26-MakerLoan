@@ -5,7 +5,9 @@ import {
   CalendarCheck,
   CalendarClock,
   KeyRound,
+  Landmark,
   MapPin,
+  Pencil,
 } from 'lucide-react';
 import { ROUTES } from '../../app/routes';
 import {
@@ -29,6 +31,8 @@ import {
   getMaxLoanDaysForUser,
   validateBorrowEligibility,
 } from '../../utils/eligibility';
+import { canAccessReportsAndFinance } from '../../utils/permissions';
+import { FinanceAssetIdModal } from '../reports/FinanceAssetIdModal';
 
 /**
  * OWNER: Youssef
@@ -56,6 +60,10 @@ export function EquipmentDetailPage() {
   );
   const [createdReservationId, setCreatedReservationId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [editingAssetId, setEditingAssetId] = useState(false);
+  const [assetUpdateNotice, setAssetUpdateNotice] = useState<string | null>(null);
+
+  const canEditFinanceAssetId = canAccessReportsAndFinance(currentUser);
 
   const activeReservationForItem = useMemo(
     () =>
@@ -193,6 +201,12 @@ export function EquipmentDetailPage() {
         }
       />
 
+      {assetUpdateNotice && (
+        <AlertBanner variant="success" title="Finance Asset ID Updated">
+          {assetUpdateNotice}
+        </AlertBanner>
+      )}
+
       {createdReservationId && (
         <AlertBanner variant="success" title="Reservation Confirmed">
           <div className="row-between" style={{ marginTop: 'var(--space-1)' }}>
@@ -225,6 +239,28 @@ export function EquipmentDetailPage() {
                 <span>
                   <strong>Location:</strong> {item.location}
                 </span>
+              </div>
+
+              <div className="row-between">
+                <div className="row" style={{ gap: 'var(--space-2)' }}>
+                  <Landmark size={16} aria-hidden="true" className="text-muted" />
+                  <span>
+                    <strong>Finance Asset ID:</strong> <code>{item.financeAssetId}</code>
+                  </span>
+                </div>
+                {canEditFinanceAssetId && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      setAssetUpdateNotice(null);
+                      setEditingAssetId(true);
+                    }}
+                  >
+                    <Pencil size={13} aria-hidden="true" />
+                    <span>Edit Asset ID</span>
+                  </Button>
+                )}
               </div>
 
               {item.status === 'Checked-out' && item.expectedReturnDate && (
@@ -386,6 +422,16 @@ export function EquipmentDetailPage() {
           )}
         </Card>
       </div>
+      <FinanceAssetIdModal
+        key={editingAssetId ? `${item.id}-${item.financeAssetId}` : 'closed'}
+        item={editingAssetId ? item : null}
+        onClose={() => setEditingAssetId(false)}
+        onSaved={(_, newId) => {
+          setAssetUpdateNotice(
+            `Mapped ${item.name} (${item.assetTag}) to official Finance Asset ID ${newId}.`,
+          );
+        }}
+      />
     </div>
   );
 }

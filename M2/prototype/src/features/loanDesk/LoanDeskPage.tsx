@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AlertBanner, PageHeader } from '../../components/ui';
 import { useMakerLoan } from '../../context/useMakerLoan';
+import { canAccessLoanDesk } from '../../utils/permissions';
 import { CheckInPanel } from './CheckInPanel';
 import { CheckOutPanel } from './CheckOutPanel';
 import { RepairsPanel } from './RepairsPanel';
@@ -9,13 +10,12 @@ type Tab = 'check-out' | 'check-in' | 'repairs';
 
 /**
  * OWNER: Kareem
- * FEATURE: F3 — Loan Desk Check-Out & Check-In (R07, R08, R09, plus R13 check)
+ * FEATURE: F3 — Loan Desk Check-Out & Check-In (R07, R08, R09, R22)
  */
 export function LoanDeskPage() {
   const { currentUser, reservations, loans, equipment } = useMakerLoan();
   const [tab, setTab] = useState<Tab>('check-out');
-  const isDeskStaff =
-    currentUser?.role === 'student_assistant' || currentUser?.role === 'staff';
+  const isDeskStaff = canAccessLoanDesk(currentUser);
 
   const tabs: { id: Tab; label: string }[] = [
     {

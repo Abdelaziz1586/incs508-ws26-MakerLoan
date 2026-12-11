@@ -59,7 +59,7 @@ export function CataloguePage() {
 
       if (query) {
         const searchable =
-          `${item.name} ${item.assetTag} ${item.category} ${item.location} ${item.description}`.toLowerCase();
+          `${item.name} ${item.assetTag} ${item.financeAssetId} ${item.category} ${item.location} ${item.description}`.toLowerCase();
         if (!searchable.includes(query)) return false;
       }
 
@@ -84,7 +84,7 @@ export function CataloguePage() {
     <div className="stack-lg">
       <PageHeader
         title="Equipment Catalogue"
-        subtitle="Check live equipment availability, take-home policies, and safety requirements before visiting the desk."
+        subtitle="Check live equipment availability, take-home policies, and expected return dates before visiting the desk."
         actions={
           <div className="row-wrap" style={{ gap: 'var(--space-2)' }}>
             {ALL_STATUSES.map((status) => (

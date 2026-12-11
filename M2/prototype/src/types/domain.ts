@@ -3,12 +3,19 @@
  * Both developers share these contracts so features integrate cleanly without conflicts.
  */
 
-export type UserRole = 'student' | 'staff' | 'student_assistant';
+export type UserRole =
+  | 'student'
+  | 'staff'
+  | 'student_assistant'
+  | 'makerspace_manager'
+  | 'finance_staff';
 
 export const ROLE_LABELS: Record<UserRole, string> = {
   student: 'Student Borrower',
   staff: 'Staff Borrower',
   student_assistant: 'Loan Desk Student Assistant',
+  makerspace_manager: 'Makerspace Manager',
+  finance_staff: 'Finance Staff',
 };
 
 /** SRS R04: Role-based maximum loan duration in days */
@@ -16,6 +23,8 @@ export const ROLE_MAX_LOAN_DAYS: Record<UserRole, number> = {
   student: 3,
   student_assistant: 3,
   staff: 7,
+  makerspace_manager: 7,
+  finance_staff: 7,
 };
 
 /** SRS R06: Authenticated exclusively via University SSO (never stores local passwords) */
@@ -29,17 +38,21 @@ export interface User {
 }
 
 export type EquipmentCategory =
-  | 'Cameras & Optics'
-  | 'Power Tools'
-  | 'Measuring Instruments'
   | 'Electronics & Kits'
+  | 'Cameras & Optics'
+  | 'Measuring Instruments'
+  | 'VR Headsets'
+  | 'Power Tools'
+  | 'Laptops'
   | 'Laser & Fabrication';
 
 export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
-  'Cameras & Optics',
-  'Power Tools',
-  'Measuring Instruments',
   'Electronics & Kits',
+  'Cameras & Optics',
+  'Measuring Instruments',
+  'VR Headsets',
+  'Power Tools',
+  'Laptops',
   'Laser & Fabrication',
 ];
 
@@ -56,6 +69,8 @@ export type EquipmentStatus =
 export interface EquipmentItem {
   id: string;
   assetTag: string;
+  /** SRS R17: Official University Finance Asset Registry ID (e.g., FIN-UNI-1042) */
+  financeAssetId: string;
   name: string;
   category: EquipmentCategory;
   takeHomePolicy: TakeHomePolicy;

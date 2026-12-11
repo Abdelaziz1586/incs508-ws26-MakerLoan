@@ -185,3 +185,62 @@ All team members and AI coding agents contributing to this repository must log e
 - Verified `npm.cmd run build` (`tsc -b && vite build`) and `npm.cmd run lint` (`oxlint`) in `M2/prototype/` both exited `0` with 0 warnings and 0 errors.
 
 ---
+
+
+---
+
+# AI Usage Record
+
+| **Date** | `2026-12-11` |
+|---|---|
+| **Student** | `Team (M2 Feature F6 — Utilization & Asset Reporting)` |
+| **Tool** | `Antigravity (Gemini 4 Neon)` |
+| **Related Requirement** | `F6 ([new] R16, [new] R17, [new] R18, [new] R19, [new] R20); F1–F4 preservation` |
+
+### Prompt
+
+> You are completing Iteration 2 of the MakerLoan prototype inside `M2/prototype/` to match Feature F6 (`[new] R16` through `[new] R20`) in `M2/SRS.md`. Preserve all existing F1-F4 behavior and keep Feature F5 completely removed. Log this session in `AI-USE.md` following the rules in `AGENTS.md`.
+>
+> ### 1. Implement End-of-Semester Utilization Reports (`[new] R16`)
+> - Add a **Utilization Reports** view accessible from the Manager Dashboard.
+> - Display clear summary cards and tables detailing:
+>   - Total loans per equipment item
+>   - Peak demand periods (e.g., busiest months/weeks or exam/project windows)
+>   - Total overdue loan counts
+>   - Damaged / Missing Parts item logs
+> - Populate the report dynamically from the prototype's loan/inventory data so new check-outs, returns, and damaged conditions update the metrics live.
+>
+> ### 2. Add Official University Finance Asset ID Mapping (`[new] R17`)
+> - Add a **Finance Asset ID** field (e.g., `FIN-UNI-XXXX`) to every equipment record in the prototype's mock dataset.
+> - Display the Finance Asset ID on the Equipment Detail page/modal and allow authorized staff (Makerspace Manager / Finance Staff) to view and edit/map it in the admin inventory form or asset table.
+>
+> ### 3. Add Report Filters (`[new] R18`)
+> - Add a filter bar on the **Utilization Reports** page allowing users to filter report metrics by:
+>   - Date range (start date to end date)
+>   - Semester (e.g., Fall 2026, Spring 2026, All Semesters)
+>   - Equipment category (Electronics kits, Cameras, Measuring instruments, VR headsets, Power tools, Laptops)
+>
+> ### 4. Add CSV & PDF Report Export (`[new] R19`)
+> - Add **Export CSV** and **Export PDF** buttons on the **Utilization Reports** page.
+> - Make **Export CSV** download a real `.csv` file containing the currently filtered utilization and finance asset ID table.
+> - Make **Export PDF** trigger a clean print-formatted report view (`window.print()` with `@media print` styling) or generate a downloadable `.pdf` summary.
+>
+> ### 5. Enforce Role-Based Access Control (`[new] R20`)
+> - Add role switcher / demo login accounts for **Makerspace Manager** (Mr. Jonas Richter) and **Finance Staff** (Mr. Paul Becker) alongside **Student / Borrower** and **Loan Desk Assistant**.
+> - Restrict access to the **Utilization Reports** page and **Finance Asset ID** editing strictly to the **Makerspace Manager** and **Finance Staff** roles—hide the navigation link and block direct route access for regular borrowers and student assistants.
+>
+> ### 6. Verification & Logging
+> - Run/build the app in `M2/prototype/` and verify all F1-F4 and F6 screens work without console or build errors.
+> - Append a complete Milestone 2 entry to `AI-USE.md` per `AGENTS.md` (date, tool, member name, purpose, output summary, and verification steps).
+
+### Verification, Testing & Modifications
+
+- **Domain, Seed Data & Permissions (`R17`, `R20`)**: Extended `src/types/domain.ts` with `makerspace_manager` and `finance_staff` roles, `VR Headsets` and `Laptops` equipment categories, and required `financeAssetId` on `EquipmentItem`. Added `Mr. Jonas Richter` (`MGR-201`) and `Mr. Paul Becker` (`FIN-504`) to `src/data/seedData.ts`, assigned unique `FIN-UNI-XXXX` Finance Asset IDs to all 10 equipment items (including new VR headset and engineering laptop items), and seeded historical Fall 2026 and Spring 2026 returned loans (with peak windows, late returns, and damaged/missing-parts incidents) alongside existing active/overdue loans. Added centralized RBAC and Finance Asset ID validation helpers in `src/utils/permissions.ts` and `updateEquipmentFinanceAssetId` in `MakerLoanContext.tsx` (bumping localStorage key to `makerloan.prototype.v2`).
+- **Utilization Reports, Manager Dashboard & Finance Mapping (`R16`–`R20`)**: Created `src/utils/reports.ts` (dynamic utilization aggregation, monthly/weekly peak demand calculation, overdue/late-return counting, damaged/missing log extraction, and RFC-4180 CSV download) plus `src/features/reports/ReportsAccessGuard.tsx`, `FinanceAssetIdModal.tsx`, `ManagerDashboardPage.tsx`, and `UtilizationReportsPage.tsx`. Wired `/manager` and `/reports` in `src/App.tsx` and role-filtered navigation in `src/app/routes.ts` and `AppLayout.tsx`. Updated `EquipmentDetailPage.tsx` to display `Finance Asset ID` (read-only for borrowers/assistants; editable via modal for Manager and Finance Staff) and cleaned a stale F5 reference in `CataloguePage.tsx`.
+- **Centralized Styling & Print PDF (`R03`, `R19`)**: Added `.grid-4`, `.filter-grid`, `.stack-xs`, KPI cards, demand bars, and `@media print` report styles in `src/styles/layout.css` and `src/styles/ui.css`. After initial browser testing revealed desktop nav horizontal clipping and tight mobile nav spacing with 7 manager links, updated `.top-nav-inner` and `.nav-links` in `src/styles/layout.css` so all 7 links fit cleanly on desktop (`1280x800`) and wrap cleanly onto a dedicated nav row on mobile (`375x812`).
+- **Verification**:
+  - Confirmed zero leftover Feature F5 references (`safety`, `clearance`, `R13`–`R15`) in `M2/prototype/src/` and confirmed `M1/SRS.md` and `M2/SRS.md` remained unmodified (`git status --short`).
+  - Ran `npm.cmd run build` (`tsc -b && vite build`) and `npm.cmd run lint` (`oxlint`) in `M2/prototype/` after the final edit: both exited `0` with **0 errors and 0 warnings** across 41 files.
+  - Verified live in a running browser on `http://localhost:5175/` with **0 console/page errors**: confirmed Catalogue (10 items, all categories), University SSO listing Mr. Jonas Richter & Mr. Paul Becker with 0 password inputs, RBAC hiding nav links and blocking direct `/reports` & `/manager` access for Maya Hassan and Tarek Mansour, full report access and Finance Asset ID editing for both Mr. Jonas Richter and Mr. Paul Becker, Semester/Date Range/Category filters and Reset, live Loan Desk check-out + `Damaged` check-in dynamically incrementing Utilization Reports totals and Damaged/Missing Parts logs, real `.csv` file download (`makerloan-utilization-report-all-2026-11-30.csv`), enabled `Export PDF` trigger, desktop `1280x800` nav fit, and mobile `375x812` zero horizontal page overflow.
+
+---

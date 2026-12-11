@@ -16,7 +16,7 @@ import type {
 import { addHours } from '../utils/dates';
 import { MakerLoanContext, type MakerLoanContextValue } from './useMakerLoan';
 
-const STORAGE_KEY = 'makerloan.prototype.v1';
+const STORAGE_KEY = 'makerloan.prototype.v2';
 
 interface PersistedState {
   equipment: EquipmentItem[];
@@ -107,6 +107,15 @@ export function MakerLoanProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem(STORAGE_KEY);
   };
 
+  const updateEquipmentFinanceAssetId = (equipmentId: string, financeAssetId: string) => {
+    const normalized = financeAssetId.trim().toUpperCase();
+    setEquipment((prev) =>
+      prev.map((item) =>
+        item.id === equipmentId ? { ...item, financeAssetId: normalized } : item,
+      ),
+    );
+  };
+
   const value: MakerLoanContextValue = {
     users: SEED_USERS,
     equipment,
@@ -123,6 +132,7 @@ export function MakerLoanProvider({ children }: { children: ReactNode }) {
     logout,
     advanceSimulatedHours,
     resetPrototypeData,
+    updateEquipmentFinanceAssetId,
   };
 
   return <MakerLoanContext.Provider value={value}>{children}</MakerLoanContext.Provider>;

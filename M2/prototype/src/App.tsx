@@ -7,11 +7,13 @@ import { EquipmentDetailPage } from './features/catalogue/EquipmentDetailPage';
 import { LoanDeskPage } from './features/loanDesk/LoanDeskPage';
 import { MyLoansPage } from './features/overdue/MyLoansPage';
 import { NotificationsPage } from './features/overdue/NotificationsPage';
+import { ManagerDashboardPage } from './features/reports/ManagerDashboardPage';
+import { UtilizationReportsPage } from './features/reports/UtilizationReportsPage';
 import { MyReservationsPage } from './features/reservations/MyReservationsPage';
 
 /**
  * CENTRAL ROUTER
- * All SRS routes are pre-wired here so neither developer needs to modify App.tsx.
+ * All SRS routes are pre-wired here.
  */
 export function App() {
   return (
@@ -23,6 +25,8 @@ export function App() {
         <Route path={ROUTES.loans} element={<MyLoansPage />} />
         <Route path={ROUTES.notifications} element={<NotificationsPage />} />
         <Route path={ROUTES.loanDesk} element={<LoanDeskPage />} />
+        <Route path={ROUTES.managerDashboard} element={<ManagerDashboardPage />} />
+        <Route path={ROUTES.utilizationReports} element={<UtilizationReportsPage />} />
         <Route path={ROUTES.login} element={<LoginPage />} />
         <Route path="*" element={<Navigate to={ROUTES.catalogue} replace />} />
       </Routes>

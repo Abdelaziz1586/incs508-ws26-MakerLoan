@@ -23,6 +23,7 @@ export interface MakerLoanContextValue {
   logout: () => void;
   advanceSimulatedHours: (hours: number) => void;
   resetPrototypeData: () => void;
+  updateEquipmentFinanceAssetId: (equipmentId: string, financeAssetId: string) => void;
 }
 
 export const MakerLoanContext = createContext<MakerLoanContextValue | null>(null);

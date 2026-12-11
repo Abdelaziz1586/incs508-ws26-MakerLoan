@@ -87,7 +87,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-block: var(--space-1);
 }
 
 .brand {
@@ -117,6 +119,25 @@
   gap: var(--space-1);
   overflow-x: auto;
   scrollbar-width: none;
+  order: 3;
+  flex-basis: 100%;
+  min-width: 0;
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 960px) {
+  .top-nav-inner {
+    flex-wrap: nowrap;
+    padding-block: 0;
+  }
+
+  .nav-links {
+    order: 0;
+    flex-basis: auto;
+    padding-top: 0;
+    border-top: none;
+  }
 }
 
 .nav-links::-webkit-scrollbar {
@@ -126,8 +147,8 @@
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
+  gap: var(--space-1);
+  padding: var(--space-2) 0.625rem;
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -165,6 +186,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+.stack-xs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .stack-sm {
@@ -222,6 +249,30 @@
   .grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: var(--space-3);
 }
 
 /* SRS R03: 1-2 cols on mobile portrait (360px-420px), 3-4 cols on landscape/desktop */

@@ -19,6 +19,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
     ? notifications.filter((n) => n.userId === currentUser.id && !n.read).length
     : 0;
 
+  const visibleNavItems = NAV_ITEMS.filter((item) => {
+    if (!item.allowedRoles) return true;
+    return currentUser !== null && item.allowedRoles.includes(currentUser.role);
+  });
+
   return (
     <div className="app-shell">
       <DemoControlBar />
@@ -33,7 +38,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </Link>
 
           <nav className="nav-links" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => (
+            {visibleNavItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
