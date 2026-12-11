@@ -66,3 +66,15 @@
 | [deleted] R13 | F5 | FR | The system shall block any reservation or check-out attempt made by a borrower if they do not have an active safety briefing clearance for the corresponding safety-restricted equipment category. | Safety briefing and equipment eligibility rules. | Equipment page, reservation page and safety clearance warning message. |
 | [deleted] R14 | F5 | FR | The system shall allow authorized staff or safety officers to record or revoke a borrower's safety briefing clearance for specific equipment categories. | Occupational safety and staff responsibilities. | Staff dashboard, borrower profile and safety clearance management page. |
 | [deleted] R15 | F5 | C | The system shall be hosted on university IT-approved infrastructure using open-source or zero-license-cost software components to remain within the allocated financial budget. | University hosting and financial budget constraints. | Deployment configuration and software dependencies. |
+
+### F6 - Equipment usage and asset tracking
+
+- **Description:** Gives access to the markerspace manager and authorized finance staff to generate reports on the equipment usage, overdue, and item conditions. Also, it links every item to its university's finance asset ID.
+- **Case Traceability:**
+  - Known Constraints 2: "The finance department already keeps a register of the university's assets."
+  - BG1, BG3, Scope-Hints 6, Known Stakeholders, Mr. Jonas Richter, Mr. Paul Becker, and Deliberately Left Open 7.
+
+| Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [new] R16 | F6 | FR | The system shall generate an end of semester usage report for the makerspace manager, containing the total loans per item, periods of peak demands, overdue, and damaged items. | Scope-Hints 6, Known Stakeholders (Mr. Jonas Richter) |Manager Dashboard -> Usage/Utilization Reports Page. |
+| [new] R17 | F6 | C | Every equipment record shall be stored and mapped to its corresponding university finance asset ID. | Known Constraints 2, Known Stakeholders (Mr. Paul Becker), and Deliberately Left Open 7 | Equipment Detail Page/Admin Inventory Form -> Finance Asset ID Field |
