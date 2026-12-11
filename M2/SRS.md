@@ -1,0 +1,68 @@
+### F1 - Equipment catalogue and live availability
+
+- **Description:** lets any user (Staff or students) to browse the inventory (cameras, power-tools, measuring instruments, Etc..) through a catalogue. The inventory can be filtered down to find specific items by equipment type (tools, electronic devices, etc..) and also by usage type (borrow/take-home and maker-space only), and real-time availability can be checked without having to physically visit the desk first.
+- **Case Traceability:**
+  - Problem 2 - "Students cannot check in advance whether an item is available, so they sometimes visit the desk for nothing."
+  - BG1, BG2, Scope-Hints 1 and 2.
+
+| Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| R01 | F1 | FR | The system shall allow borrowers to filter the equipment catalogue by type, take-home policy, and availability. | BG2, Maker-space only vs take-home rules | Catalogue page, related filter bar. |
+| R02 | F1 | FR | The system shall display the current statuses of all items (Available, Reserved, Undergoing-repairs, Checked-out) and if checked-out, expected return date is shown. | BG2, BG1, availability check problem. | Catalog page status icons, Item page |
+| R03 | F1 | NFR | The systems catalogue page shall adjust its layout automatically based on screen-width. showing 3-4 item columns in landscape mode/desktop and 1-2 columns on mobile (portrait) (360px-420px) | BG2 | catalogue page |
+
+### F2 - Online equipment booking/reservation
+
+- **Description:** gives borrowers ability to reserve/book available items for a specific date and loan duration online.
+- **Case Traceability:**
+  - Problem 2 - "Students cannot check in advance whether an item is available, so they sometimes visit the desk for nothing."
+  - BG1, BG2, Scope-Hints 3, Known Constraints 1, and Deliberately Left Open 2 and 3.
+ 
+| Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| R04 | F2 | FR | The system shall allow only authenticated borrowers to make a reservation request for a specific item on a specific date for both pickup and return within the user's role's max loan period. | BG2, Scope-Hints 3, and Deliberately Left Open 2 and 3 | Date Picker for reservations and viewing the "My Reservations" page. |
+| R05 | F2 | FR | The system shall automatically cancel reservations that were not collected if the borrower does not check the item out within 24 hours of the scheduled pickup time. | BG1, BG2, and Deliberately Left Open 3 | Reservation Status (Cancelled / Expired) |
+| R06 | F2 | NFR | The system shall authenticate users exclusively using the University Identity Management Service instead of storing local passwords. | Known Constraints 1, and Known Stakeholders (University IT) | University Login Screen. |
+
+
+### F3 - Loan Desk Check-Out & Check-In
+
+- **Description:** 
+  Loan desk student assistants use this feature to manage the process of issuing equipment to borrowers and recording returned equipment when equipment is checked out, the system updates its status to checked out. The equipment gets returned the system updates the equipment's status to available, and the assistant records the equipment's physical condition as Good, Damaged or Missing parts.
+- **Case Traceability:**
+  - Problem 1 - "Staff often do not know where an item is, who has it, or when it will be returned."
+  - BG1, BG3, Scope-Hints (Check-out and check-in at the desk; recording item condition).
+
+| Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| R07 | F3 | FR | The system shall allow loan desk student assistants to record an equipment check-out by linking a valid reservation or  walk-in request to a verified university borrower. | Problem 1, BG1, Scope Hints (Check-out at the desk). | Loan Desk Page -> Check-Out Form. |
+| R08 | F3 | FR | The system shall allow loan desk student assistants to record an equipment check-in and update the equipment's status to Available, while recording its physical condition as Good, Damaged, or Missing Parts. | Problem 1, BG1, Scope Hints (Check-in at the desk and recording item condition). | Loan Desk Page -> check-in form -> equipment condition selector |
+| R09 | F3 | FR | The system shall prevent borrowers who have one or more overdue items from placing new reservations or checking out additional equipment until all overdue items are returned. | Problem 3, BG3, Scope Hints (Overdue handling and check-out/check-in at the desk). | Reservation Page -> Borrower Eligibility Validation -> Check-Out Form -> Overdue Restriction Message |
+
+
+### F4 - Automated overdue tracking and notifications
+
+- **Description:** This feature keeps track of borrowed equipment, active loans and their return dates. When a student borrows an item, the system reminds the student through notifications that the item needs to be returned. If the student misses the deadline, the loan is marked as overdue and the system keeps sending reminders until the item is returned. Once the item is returned, its status is updated in the catalogue so other students can check if it is available.
+- **Case Traceability:**
+  - Problem - Some students do not return their borrowed items on time or forget about their return deadlines, which requires staff to manually follow up with them.
+  - BG1, BG2.
+
+| Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| R10 | F4 | FR | The system shall automatically change the loan status to Overdue if the borrower does not return the item by the scheduled return date and time. | BG1, Overdue equipment tracking problem | My Loans page, Loan status. |
+| R11 | F4 | FR | The system shall send a notification through the university's notification interface to remind borrowers 24 hours before their return deadline and every day after the deadline if the item has not been returned. | Manual follow-up problem | Notifications panel, Return reminders. |
+| R12 | F4 | NFR | The system shall update any changes in equipment status in the catalogue within 3 seconds under normal load so users can check the current availability of items. | BG1, BG2 | Catalogue page, Equipment availability status. |
+
+
+### F5 - Safety briefing and eligibility enforcement
+
+- **Description:** When a borrower tries to reserve or check out safety-restricted equipment, the system first checks if they have valid safety clearance. If not, the request is blocked. This ensures that only qualified borrowers can use dangerous equipment.
+- **Case Traceability:**
+  - Safety briefing and equipment eligibility rules.
+  - University hosting and financial budget constraints.
+
+| Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [deleted] R13 | F5 | FR | The system shall block any reservation or check-out attempt made by a borrower if they do not have an active safety briefing clearance for the corresponding safety-restricted equipment category. | Safety briefing and equipment eligibility rules. | Equipment page, reservation page and safety clearance warning message. |
+| [deleted] R14 | F5 | FR | The system shall allow authorized staff or safety officers to record or revoke a borrower's safety briefing clearance for specific equipment categories. | Occupational safety and staff responsibilities. | Staff dashboard, borrower profile and safety clearance management page. |
+| [deleted] R15 | F5 | C | The system shall be hosted on university IT-approved infrastructure using open-source or zero-license-cost software components to remain within the allocated financial budget. | University hosting and financial budget constraints. | Deployment configuration and software dependencies. |
