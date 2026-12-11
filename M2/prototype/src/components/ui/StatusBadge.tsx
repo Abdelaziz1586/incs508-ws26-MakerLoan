@@ -9,7 +9,6 @@ import {
   XCircle,
 } from 'lucide-react';
 import type {
-  ClearanceStatus,
   EquipmentStatus,
   LoanStatus,
   PhysicalCondition,
@@ -22,8 +21,7 @@ type BadgeValue =
   | ReservationStatus
   | LoanStatus
   | PhysicalCondition
-  | TakeHomePolicy
-  | ClearanceStatus;
+  | TakeHomePolicy;
 
 interface StatusBadgeProps {
   value: BadgeValue;
@@ -45,7 +43,6 @@ const STYLE_MAP: Record<BadgeValue, { className: string; Icon: typeof CheckCircl
   'Missing Parts': { className: 'badge-overdue', Icon: XCircle },
   'Take-Home': { className: 'badge-neutral', Icon: CheckCircle2 },
   'Maker-Space Only': { className: 'badge-reserved', Icon: ShieldAlert },
-  Revoked: { className: 'badge-overdue', Icon: ShieldAlert },
 };
 
 export function StatusBadge({ value }: StatusBadgeProps) {

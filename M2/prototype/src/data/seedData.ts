@@ -3,7 +3,6 @@ import type {
   Loan,
   NotificationItem,
   Reservation,
-  SafetyClearance,
   User,
 } from '../types/domain';
 import { addDays, addHours } from '../utils/dates';
@@ -43,14 +42,6 @@ export const SEED_USERS: User[] = [
     department: 'MakerSpace Loan Desk',
     role: 'student_assistant',
   },
-  {
-    id: 'user-safety-1',
-    universityId: 'SAF-018',
-    name: 'Eng. Rami Saleh',
-    email: 'r.saleh@university.edu',
-    department: 'Lab Occupational Safety',
-    role: 'safety_officer',
-  },
 ];
 
 export const SEED_EQUIPMENT: EquipmentItem[] = [
@@ -63,7 +54,6 @@ export const SEED_EQUIPMENT: EquipmentItem[] = [
     status: 'Available',
     location: 'Media Cabinet A2',
     description: 'Full-frame mirrorless camera with 28-70mm lens, 2 batteries, and SD card.',
-    requiresSafetyClearance: false,
   },
   {
     id: 'eq-2',
@@ -74,7 +64,6 @@ export const SEED_EQUIPMENT: EquipmentItem[] = [
     status: 'Available',
     location: 'Tool Wall B1',
     description: '18V brushless drill/driver with metric bit set and charger.',
-    requiresSafetyClearance: true,
   },
   {
     id: 'eq-3',
@@ -85,7 +74,6 @@ export const SEED_EQUIPMENT: EquipmentItem[] = [
     status: 'Checked-out',
     location: 'Electronics Bench 3',
     description: '4-channel 50MHz digital oscilloscope with passive probes.',
-    requiresSafetyClearance: false,
     expectedReturnDate: addHours(INITIAL_SIMULATED_NOW, 18),
   },
   {
@@ -97,7 +85,6 @@ export const SEED_EQUIPMENT: EquipmentItem[] = [
     status: 'Available',
     location: 'Fabrication Zone F1',
     description: 'High-speed FFF 3D printer reserved in time slots inside the MakerSpace.',
-    requiresSafetyClearance: true,
   },
   {
     id: 'eq-5',
@@ -108,7 +95,6 @@ export const SEED_EQUIPMENT: EquipmentItem[] = [
     status: 'Reserved',
     location: 'Shelf E4',
     description: 'Uno R4 WiFi, breadboard, ultrasonic sensor, servo, and jumper pack.',
-    requiresSafetyClearance: false,
   },
   {
     id: 'eq-6',
@@ -119,7 +105,6 @@ export const SEED_EQUIPMENT: EquipmentItem[] = [
     status: 'Undergoing-repairs',
     location: 'Maintenance Locker',
     description: 'Random orbital sander currently awaiting dust-bag latch replacement.',
-    requiresSafetyClearance: true,
   },
   {
     id: 'eq-7',
@@ -130,7 +115,6 @@ export const SEED_EQUIPMENT: EquipmentItem[] = [
     status: 'Checked-out',
     location: 'Instrument Drawer C1',
     description: 'True-RMS industrial multimeter with alligator leads.',
-    requiresSafetyClearance: false,
     expectedReturnDate: addHours(INITIAL_SIMULATED_NOW, -12),
   },
   {
@@ -142,7 +126,6 @@ export const SEED_EQUIPMENT: EquipmentItem[] = [
     status: 'Available',
     location: 'Media Cabinet A4',
     description: '6-track portable audio recorder with XY stereo capsule.',
-    requiresSafetyClearance: false,
   },
 ];
 
@@ -179,36 +162,6 @@ export const SEED_LOANS: Loan[] = [
     checkedOutAt: addDays(INITIAL_SIMULATED_NOW, -3),
     dueDate: addHours(INITIAL_SIMULATED_NOW, -12),
     status: 'Overdue',
-  },
-];
-
-export const SEED_CLEARANCES: SafetyClearance[] = [
-  {
-    id: 'clr-1',
-    borrowerId: 'user-student-1',
-    category: 'Power Tools',
-    status: 'Active',
-    grantedById: 'user-safety-1',
-    updatedAt: addDays(INITIAL_SIMULATED_NOW, -14),
-    notes: 'Completed Fall 2026 Power Tools orientation.',
-  },
-  {
-    id: 'clr-2',
-    borrowerId: 'user-staff-1',
-    category: 'Power Tools',
-    status: 'Active',
-    grantedById: 'user-safety-1',
-    updatedAt: addDays(INITIAL_SIMULATED_NOW, -30),
-    notes: 'Faculty safety induction verified.',
-  },
-  {
-    id: 'clr-3',
-    borrowerId: 'user-staff-1',
-    category: 'Laser & Fabrication',
-    status: 'Active',
-    grantedById: 'user-safety-1',
-    updatedAt: addDays(INITIAL_SIMULATED_NOW, -30),
-    notes: 'Faculty fabrication lab certified.',
   },
 ];
 

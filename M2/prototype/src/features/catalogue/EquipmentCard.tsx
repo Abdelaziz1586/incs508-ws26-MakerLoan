@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CalendarClock, MapPin, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { CalendarClock, MapPin } from 'lucide-react';
 import { ROUTES } from '../../app/routes';
 import { Button, Card, StatusBadge } from '../../components/ui';
 import type { EquipmentItem } from '../../types/domain';
@@ -7,11 +7,9 @@ import { formatDateTime } from '../../utils/dates';
 
 interface EquipmentCardProps {
   item: EquipmentItem;
-  hasSafetyClearance: boolean;
-  isSignedIn: boolean;
 }
 
-export function EquipmentCard({ item, hasSafetyClearance, isSignedIn }: EquipmentCardProps) {
+export function EquipmentCard({ item }: EquipmentCardProps) {
   const isAvailable = item.status === 'Available';
 
   return (
@@ -65,31 +63,6 @@ export function EquipmentCard({ item, hasSafetyClearance, isSignedIn }: Equipmen
             >
               <CalendarClock size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
               <span>Expected return: {formatDateTime(item.expectedReturnDate)}</span>
-            </div>
-          )}
-
-          {item.requiresSafetyClearance && (
-            <div
-              className="row text-xs"
-              style={{
-                gap: '0.35rem',
-                color:
-                  isSignedIn && hasSafetyClearance
-                    ? 'var(--status-available-text)'
-                    : 'var(--status-repairs-text)',
-              }}
-            >
-              {isSignedIn && hasSafetyClearance ? (
-                <>
-                  <ShieldCheck size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
-                  <span>Safety clearance active</span>
-                </>
-              ) : (
-                <>
-                  <ShieldAlert size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
-                  <span>Safety briefing required</span>
-                </>
-              )}
             </div>
           )}
         </div>

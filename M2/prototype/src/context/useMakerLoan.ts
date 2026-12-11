@@ -4,7 +4,6 @@ import type {
   Loan,
   NotificationItem,
   Reservation,
-  SafetyClearance,
   User,
 } from '../types/domain';
 
@@ -14,14 +13,12 @@ export interface MakerLoanContextValue {
   reservations: Reservation[];
   loans: Loan[];
   notifications: NotificationItem[];
-  clearances: SafetyClearance[];
   currentUser: User | null;
   simulatedNow: string;
   setEquipment: Dispatch<SetStateAction<EquipmentItem[]>>;
   setReservations: Dispatch<SetStateAction<Reservation[]>>;
   setLoans: Dispatch<SetStateAction<Loan[]>>;
   setNotifications: Dispatch<SetStateAction<NotificationItem[]>>;
-  setClearances: Dispatch<SetStateAction<SafetyClearance[]>>;
   loginWithUniversityId: (userId: string) => void;
   logout: () => void;
   advanceSimulatedHours: (hours: number) => void;

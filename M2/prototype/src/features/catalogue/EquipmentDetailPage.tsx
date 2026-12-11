@@ -6,8 +6,6 @@ import {
   CalendarClock,
   KeyRound,
   MapPin,
-  ShieldAlert,
-  ShieldCheck,
 } from 'lucide-react';
 import { ROUTES } from '../../app/routes';
 import {
@@ -29,13 +27,12 @@ import {
 } from '../../utils/dates';
 import {
   getMaxLoanDaysForUser,
-  hasActiveSafetyClearance,
   validateBorrowEligibility,
 } from '../../utils/eligibility';
 
 /**
  * OWNER: Youssef
- * FEATURES: F1 (R02), F2 (R04, R06), F3/F5 enforcement consumer (R09, R13)
+ * FEATURES: F1 (R02), F2 (R04, R06, R21), F3 enforcement consumer (R09)
  */
 export function EquipmentDetailPage() {
   const { id } = useParams();
@@ -45,7 +42,6 @@ export function EquipmentDetailPage() {
     equipment,
     reservations,
     loans,
-    clearances,
     currentUser,
     simulatedNow,
     setReservations,
@@ -90,16 +86,11 @@ export function EquipmentDetailPage() {
   const pickupIso = pickupValid && parsedPickup ? parsedPickup.toISOString() : undefined;
   const returnIso = returnValid && parsedReturn ? parsedReturn.toISOString() : undefined;
 
-  const isCleared = currentUser
-    ? hasActiveSafetyClearance(clearances, currentUser.id, item.category)
-    : false;
-
   const baseEligibility = currentUser
     ? validateBorrowEligibility({
         borrower: currentUser,
         equipment: item,
         loans,
-        clearances,
         nowIso: simulatedNow,
       })
     : null;
@@ -109,7 +100,6 @@ export function EquipmentDetailPage() {
         borrower: currentUser,
         equipment: item,
         loans,
-        clearances,
         nowIso: simulatedNow,
         pickupIso,
         returnIso,
@@ -249,40 +239,6 @@ export function EquipmentDetailPage() {
                   </span>
                 </div>
               )}
-
-              <div className="row" style={{ gap: 'var(--space-2)' }}>
-                {item.requiresSafetyClearance ? (
-                  isCleared ? (
-                    <ShieldCheck
-                      size={16}
-                      aria-hidden="true"
-                      style={{ color: 'var(--status-available-text)' }}
-                    />
-                  ) : (
-                    <ShieldAlert
-                      size={16}
-                      aria-hidden="true"
-                      style={{ color: 'var(--status-overdue-text)' }}
-                    />
-                  )
-                ) : (
-                  <ShieldCheck
-                    size={16}
-                    aria-hidden="true"
-                    style={{ color: 'var(--color-text-muted)' }}
-                  />
-                )}
-                <span>
-                  <strong>Safety Clearance:</strong>{' '}
-                  {item.requiresSafetyClearance
-                    ? currentUser
-                      ? isCleared
-                        ? `Active for ${item.category}`
-                        : `Required for ${item.category} (not active on your profile)`
-                      : `Required for ${item.category}`
-                    : 'Not required for this category'}
-                </span>
-              </div>
             </div>
 
             {item.takeHomePolicy === 'Maker-Space Only' && (

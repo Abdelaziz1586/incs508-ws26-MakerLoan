@@ -13,7 +13,6 @@ export function CheckInPanel() {
   const [loanId, setLoanId] = useState('');
   const [condition, setCondition] = useState<PhysicalCondition>('Good');
   const [notes, setNotes] = useState('');
-  const [sendToRepair, setSendToRepair] = useState(true);
   const [success, setSuccess] = useState<string | null>(null);
 
   const openLoans = loans.filter((l) => l.status !== 'Returned');
@@ -27,7 +26,8 @@ export function CheckInPanel() {
 
   const handleConfirm = () => {
     if (!currentUser || !loan || !item || !canConfirm) return;
-    const repair = needsNote && sendToRepair;
+    // SRS R22: Good -> Available; Damaged / Missing Parts -> Undergoing-repairs
+    const repair = needsNote;
     const trimmed = notes.trim();
     setLoans((prev) =>
       prev.map((l) =>
@@ -51,12 +51,11 @@ export function CheckInPanel() {
       ),
     );
     setSuccess(
-      `${item.name} checked in as ${condition}. ${repair ? 'Sent to repair.' : 'Now available.'}`,
+      `${item.name} checked in as ${condition}. ${repair ? 'Status set to Undergoing-repairs.' : 'Now Available.'}`,
     );
     setLoanId('');
     setCondition('Good');
     setNotes('');
-    setSendToRepair(true);
   };
 
   return (
@@ -151,16 +150,6 @@ export function CheckInPanel() {
                     onChange={(e) => setNotes(e.target.value)}
                   />
                 </FormField>
-                {needsNote && (
-                  <label className="row text-sm">
-                    <input
-                      type="checkbox"
-                      checked={sendToRepair}
-                      onChange={(e) => setSendToRepair(e.target.checked)}
-                    />
-                    Send to repair
-                  </label>
-                )}
                 <div>
                   <Button onClick={handleConfirm} disabled={!canConfirm}>
                     Check in

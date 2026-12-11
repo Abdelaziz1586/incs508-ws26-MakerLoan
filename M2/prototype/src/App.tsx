@@ -8,7 +8,6 @@ import { LoanDeskPage } from './features/loanDesk/LoanDeskPage';
 import { MyLoansPage } from './features/overdue/MyLoansPage';
 import { NotificationsPage } from './features/overdue/NotificationsPage';
 import { MyReservationsPage } from './features/reservations/MyReservationsPage';
-import { SafetyClearancePage } from './features/safety/SafetyClearancePage';
 
 /**
  * CENTRAL ROUTER
@@ -24,7 +23,6 @@ export function App() {
         <Route path={ROUTES.loans} element={<MyLoansPage />} />
         <Route path={ROUTES.notifications} element={<NotificationsPage />} />
         <Route path={ROUTES.loanDesk} element={<LoanDeskPage />} />
-        <Route path={ROUTES.safety} element={<SafetyClearancePage />} />
         <Route path={ROUTES.login} element={<LoginPage />} />
         <Route path="*" element={<Navigate to={ROUTES.catalogue} replace />} />
       </Routes>

@@ -3,13 +3,12 @@
  * Both developers share these contracts so features integrate cleanly without conflicts.
  */
 
-export type UserRole = 'student' | 'staff' | 'student_assistant' | 'safety_officer';
+export type UserRole = 'student' | 'staff' | 'student_assistant';
 
 export const ROLE_LABELS: Record<UserRole, string> = {
   student: 'Student Borrower',
   staff: 'Staff Borrower',
   student_assistant: 'Loan Desk Student Assistant',
-  safety_officer: 'Safety Officer / Staff',
 };
 
 /** SRS R04: Role-based maximum loan duration in days */
@@ -17,7 +16,6 @@ export const ROLE_MAX_LOAN_DAYS: Record<UserRole, number> = {
   student: 3,
   student_assistant: 3,
   staff: 7,
-  safety_officer: 7,
 };
 
 /** SRS R06: Authenticated exclusively via University SSO (never stores local passwords) */
@@ -45,12 +43,6 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   'Laser & Fabrication',
 ];
 
-/** SRS R13 & R14: Categories that require active safety briefing clearance */
-export const SAFETY_RESTRICTED_CATEGORIES: EquipmentCategory[] = [
-  'Power Tools',
-  'Laser & Fabrication',
-];
-
 /** SRS R01: Usage / take-home policy */
 export type TakeHomePolicy = 'Take-Home' | 'Maker-Space Only';
 
@@ -70,7 +62,6 @@ export interface EquipmentItem {
   status: EquipmentStatus;
   location: string;
   description: string;
-  requiresSafetyClearance: boolean;
   /** SRS R02: Required when status is 'Checked-out' */
   expectedReturnDate?: string;
 }
@@ -130,17 +121,4 @@ export interface NotificationItem {
   read: boolean;
   /** Prevents duplicate notifications for the same day/cycle (e.g. "loan-2:2026-12-01") */
   dedupeKey?: string;
-}
-
-/** SRS R13 & R14: Safety briefing clearances per borrower & equipment category */
-export type ClearanceStatus = 'Active' | 'Revoked';
-
-export interface SafetyClearance {
-  id: string;
-  borrowerId: string;
-  category: EquipmentCategory;
-  status: ClearanceStatus;
-  grantedById: string;
-  updatedAt: string;
-  notes?: string;
 }

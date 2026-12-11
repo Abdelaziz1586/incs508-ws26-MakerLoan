@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   INITIAL_SIMULATED_NOW,
-  SEED_CLEARANCES,
   SEED_EQUIPMENT,
   SEED_LOANS,
   SEED_NOTIFICATIONS,
@@ -13,7 +12,6 @@ import type {
   Loan,
   NotificationItem,
   Reservation,
-  SafetyClearance,
 } from '../types/domain';
 import { addHours } from '../utils/dates';
 import { MakerLoanContext, type MakerLoanContextValue } from './useMakerLoan';
@@ -25,7 +23,6 @@ interface PersistedState {
   reservations: Reservation[];
   loans: Loan[];
   notifications: NotificationItem[];
-  clearances: SafetyClearance[];
   currentUserId: string | null;
   simulatedNow: string;
 }
@@ -36,7 +33,6 @@ function getDefaultState(): PersistedState {
     reservations: SEED_RESERVATIONS,
     loans: SEED_LOANS,
     notifications: SEED_NOTIFICATIONS,
-    clearances: SEED_CLEARANCES,
     currentUserId: SEED_USERS[0].id,
     simulatedNow: INITIAL_SIMULATED_NOW,
   };
@@ -53,7 +49,6 @@ function loadState(): PersistedState {
       reservations: parsed.reservations ?? defaults.reservations,
       loans: parsed.loans ?? defaults.loans,
       notifications: parsed.notifications ?? defaults.notifications,
-      clearances: parsed.clearances ?? defaults.clearances,
       currentUserId:
         parsed.currentUserId === undefined ? defaults.currentUserId : parsed.currentUserId,
       simulatedNow: parsed.simulatedNow ?? defaults.simulatedNow,
@@ -69,7 +64,6 @@ export function MakerLoanProvider({ children }: { children: ReactNode }) {
   const [reservations, setReservations] = useState<Reservation[]>(initial.reservations);
   const [loans, setLoans] = useState<Loan[]>(initial.loans);
   const [notifications, setNotifications] = useState<NotificationItem[]>(initial.notifications);
-  const [clearances, setClearances] = useState<SafetyClearance[]>(initial.clearances);
   const [currentUserId, setCurrentUserId] = useState<string | null>(initial.currentUserId);
   const [simulatedNow, setSimulatedNow] = useState<string>(initial.simulatedNow);
 
@@ -79,12 +73,11 @@ export function MakerLoanProvider({ children }: { children: ReactNode }) {
       reservations,
       loans,
       notifications,
-      clearances,
       currentUserId,
       simulatedNow,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
-  }, [equipment, reservations, loans, notifications, clearances, currentUserId, simulatedNow]);
+  }, [equipment, reservations, loans, notifications, currentUserId, simulatedNow]);
 
   const currentUser = useMemo(
     () => SEED_USERS.find((u) => u.id === currentUserId) ?? null,
@@ -109,7 +102,6 @@ export function MakerLoanProvider({ children }: { children: ReactNode }) {
     setReservations(defaults.reservations);
     setLoans(defaults.loans);
     setNotifications(defaults.notifications);
-    setClearances(defaults.clearances);
     setCurrentUserId(defaults.currentUserId);
     setSimulatedNow(defaults.simulatedNow);
     localStorage.removeItem(STORAGE_KEY);
@@ -121,14 +113,12 @@ export function MakerLoanProvider({ children }: { children: ReactNode }) {
     reservations,
     loans,
     notifications,
-    clearances,
     currentUser,
     simulatedNow,
     setEquipment,
     setReservations,
     setLoans,
     setNotifications,
-    setClearances,
     loginWithUniversityId,
     logout,
     advanceSimulatedHours,

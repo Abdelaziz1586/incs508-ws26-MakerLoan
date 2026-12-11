@@ -156,3 +156,32 @@ All team members and AI coding agents contributing to this repository must log e
 - Shared styling files changed in the design pass, so Youssef should recheck his pages: `src/styles/tokens.css`, `ui.css`, `layout.css`, `src/components/ui/AlertBanner.tsx`, `EmptyState.tsx`, and `DemoControlBar.tsx`.
 
 ---
+
+
+---
+
+# AI Usage Record
+
+| **Date** | `2026-12-11` |
+|---|---|
+| **Student** | `Team (M2 Prototype Update)` |
+| **Tool** | `Antigravity (Gemini 4 Hydrogen)` |
+| **Related Requirement** | `R06, R08, R09, R10, R11, R13 (deleted), R14 (deleted), R15 (deleted), R21, R22` |
+
+### Prompt
+
+> You are updating the MakerLoan prototype inside `M2/prototype/` to match Iteration 2 of our SRS (`M2/SRS.md`). Do NOT build Feature F6 (Utilization & Asset Reporting) yet—another team member is implementing F6 next. Focus strictly on the deleted and modified requirements below, and log this session in `AI-USE.md` following the rules in `AGENTS.md`.
+> 1. Remove Feature F5 (Safety Briefing & Eligibility Enforcement) — [deleted] R13, R14, R15
+> 2. Update Check-In & Item Status Flow — [modified] R08 & [new] R22 (Feature F3)
+> 3. Enforce Overdue Blocking Across Both Reservations and Check-Outs — [new] R21 (F2) & [modified] R09 (F3)
+> 4. Verify Overdue Tracking & University SSO Login — [modified] R06, R10, R11
+> 5. Verification & Logging
+
+### Verification, Testing & Modifications
+
+- Removed Feature F5 (`SafetyClearancePage.tsx`, `ROUTES.safety`, `SafetyClearance` types, `SEED_CLEARANCES`, `clearances` context state, and all safety clearance UI badges/checks in `LoginPage.tsx`, `CataloguePage.tsx`, `EquipmentCard.tsx`, `EquipmentDetailPage.tsx`, `CheckOutPanel.tsx`, and `StatusBadge.tsx`).
+- Updated `CheckInPanel.tsx` to enforce `R22` unconditionally: `Good` sets item status to `Available`, while `Damaged` or `Missing Parts` automatically sets item status to `Undergoing-repairs` (removed the optional `sendToRepair` checkbox).
+- Verified `validateBorrowEligibility()` in `eligibility.ts` enforces `R09` and `R21` overdue blocking across both `EquipmentDetailPage.tsx` (reservations) and `CheckOutPanel.tsx` (walk-in and reservation check-outs).
+- Verified `npm.cmd run build` (`tsc -b && vite build`) and `npm.cmd run lint` (`oxlint`) in `M2/prototype/` both exited `0` with 0 warnings and 0 errors.
+
+---

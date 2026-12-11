@@ -15,7 +15,6 @@ import {
   type EquipmentStatus,
   type TakeHomePolicy,
 } from '../../types/domain';
-import { hasActiveSafetyClearance } from '../../utils/eligibility';
 import { EquipmentCard } from './EquipmentCard';
 
 const ALL_STATUSES: EquipmentStatus[] = [
@@ -30,7 +29,7 @@ const ALL_STATUSES: EquipmentStatus[] = [
  * FEATURE: F1 — Equipment Catalogue & Live Availability (R01, R02, R03, R12)
  */
 export function CataloguePage() {
-  const { equipment, clearances, currentUser } = useMakerLoan();
+  const { equipment } = useMakerLoan();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | EquipmentCategory>('all');
@@ -222,20 +221,9 @@ export function CataloguePage() {
         />
       ) : (
         <div className="catalogue-grid">
-          {filteredEquipment.map((item) => {
-            const cleared = currentUser
-              ? hasActiveSafetyClearance(clearances, currentUser.id, item.category)
-              : false;
-
-            return (
-              <EquipmentCard
-                key={item.id}
-                item={item}
-                isSignedIn={Boolean(currentUser)}
-                hasSafetyClearance={cleared}
-              />
-            );
-          })}
+          {filteredEquipment.map((item) => (
+            <EquipmentCard key={item.id} item={item} />
+          ))}
         </div>
       )}
     </div>

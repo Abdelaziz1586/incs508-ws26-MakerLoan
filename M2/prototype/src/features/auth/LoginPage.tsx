@@ -17,7 +17,7 @@ interface LoginLocationState {
  * Authenticates exclusively via simulated institutional SSO; zero local passwords are stored or collected.
  */
 export function LoginPage() {
-  const { users, currentUser, loans, clearances, simulatedNow, loginWithUniversityId, logout } =
+  const { users, currentUser, loans, simulatedNow, loginWithUniversityId, logout } =
     useMakerLoan();
   const navigate = useNavigate();
   const location = useLocation();
@@ -120,9 +120,6 @@ export function LoginPage() {
         <div className="stack-sm">
           {users.map((user) => {
             const overdueCount = getOverdueLoansForBorrower(loans, user.id, simulatedNow).length;
-            const activeClearances = clearances.filter(
-              (c) => c.borrowerId === user.id && c.status === 'Active',
-            );
             const isActive = currentUser?.id === user.id;
 
             return (
@@ -146,12 +143,6 @@ export function LoginPage() {
                   <div className="text-xs text-muted">
                     {user.email} • {ROLE_LABELS[user.role]} • Max loan:{' '}
                     {ROLE_MAX_LOAN_DAYS[user.role]} days
-                  </div>
-                  <div className="text-xs text-muted">
-                    Safety clearances:{' '}
-                    {activeClearances.length > 0
-                      ? activeClearances.map((c) => c.category).join(', ')
-                      : 'None'}
                   </div>
                 </div>
 

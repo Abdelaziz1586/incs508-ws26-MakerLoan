@@ -12,7 +12,6 @@ export const ROUTES = {
   loans: '/loans',
   notifications: '/notifications',
   loanDesk: '/loan-desk',
-  safety: '/safety',
   login: '/login',
 } as const;
 
@@ -29,5 +28,4 @@ export const NAV_ITEMS: NavItem[] = [
   { to: ROUTES.loans, label: 'My Loans', owner: 'Kareem', featureTag: 'F4' },
   { to: ROUTES.notifications, label: 'Notifications', owner: 'Kareem', featureTag: 'F4' },
   { to: ROUTES.loanDesk, label: 'Loan Desk', owner: 'Kareem', featureTag: 'F3' },
-  { to: ROUTES.safety, label: 'Safety Clearances', owner: 'Kareem', featureTag: 'F5' },
 ];
