@@ -28,7 +28,7 @@
 ### F3 - Loan Desk Check-Out & Check-In
 
 - **Description:** 
-  Loan desk student assistants use this feature to manage the process of issuing equipment to borrowers and recording returned equipment when equipment is checked out, the system updates its status to checked out. The equipment gets returned the system updates the equipment's status to available, and the assistant records the equipment's physical condition as Good, Damaged or Missing parts.
+  Loan desk student assistants use this feature to manage borrowed and returned equipment. When equipment is borrowed, the system updates its status to Checked-out. When the equipment is returned, the assistant first checks its condition and records it as Good, Damaged, or Missing Parts. If it's in good condition, the system marks it as Available for the next student who needs it. If it's damaged or has missing parts, the system changes its status to Undergoing-repairs.
 - **Case Traceability:**
   - Problem 1 - "Staff often do not know where an item is, who has it, or when it will be returned."
   - BG1, BG3, Scope-Hints (Check-out and check-in at the desk; recording item condition).
@@ -36,22 +36,23 @@
 | Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | R07 | F3 | FR | The system shall allow loan desk student assistants to record an equipment check-out by linking a valid reservation or  walk-in request to a verified university borrower. | Problem 1, BG1, Scope Hints (Check-out at the desk). | Loan Desk Page -> Check-Out Form. |
-| R08 | F3 | FR | The system shall allow loan desk student assistants to record an equipment check-in and update the equipment's status to Available, while recording its physical condition as Good, Damaged, or Missing Parts. | Problem 1, BG1, Scope Hints (Check-in at the desk and recording item condition). | Loan Desk Page -> check-in form -> equipment condition selector |
+| [modified] R08 | F3 | FR | The system shall allow loan desk student assistants to record the return of equipment and select its physical condition as Good, Damaged, or Missing Parts. | Problem 1, BG1, Scope-Hints 4 | Loan Desk Page -> Check-In Form -> Equipment Condition Selector. |
+| [new] R22 | F3 | FR | The system shall automatically change the status of returned equipment to Available if its condition is Good, or to Undergoing-repairs if its condition is Damaged or Missing Parts. | Problem 1, BG1, Scope-Hints 4 | Loan Desk Page -> Check-In Form -> Status Update Logic. |
 | [modified] R09 | F3 | FR | The system shall not allow borrowers who have any overdue items from checking out anymore equipment until all previous overdue items are returned. | Problem 3, BG3, Scope-Hints 4 and 5 | Loan Desk Page -> Check-Out Form -> Overdue Restriction Message. |
 
 
 
 ### F4 - Automated overdue tracking and notifications
 
-- **Description:** This feature keeps track of borrowed equipment, active loans and their return dates. When a student borrows an item, the system reminds the student through notifications that the item needs to be returned. If the student misses the deadline, the loan is marked as overdue and the system keeps sending reminders until the item is returned. Once the item is returned, its status is updated in the catalogue so other students can check if it is available.
+- **Description:** This feature keeps track of borrowed equipment and its return deadlines. Students are reminded 24 hours before they need to return their equipment. If a student misses the deadline, the loan is automatically marked as Overdue. The student receives daily reminders and cannot borrow or reserve new equipment until all overdue items are returned. Once equipment is returned, its availability is updated based on its condition.
 - **Case Traceability:**
-  - Problem - Some students do not return their borrowed items on time or forget about their return deadlines, which requires staff to manually follow up with them.
-  - BG1, BG2.
+  - Problem 3 - Some students do not return their borrowed items on time or forget about their return deadlines, which requires staff to manually follow up with them.
+  - BG1, BG2, BG3.
 
 | Req ID | Feature | Type | Requirement Statement | Case Source | Prototype Traceability |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| R10 | F4 | FR | The system shall automatically change the loan status to Overdue if the borrower does not return the item by the scheduled return date and time. | BG1, Overdue equipment tracking problem | My Loans page, Loan status. |
-| R11 | F4 | FR | The system shall send a notification through the university's notification interface to remind borrowers 24 hours before their return deadline and every day after the deadline if the item has not been returned. | Manual follow-up problem | Notifications panel, Return reminders. |
+| [modified] R10 | F4 | FR | The system shall automatically change the loan status to Overdue if the borrower does not return the item by the scheduled return date and time. | Problem 3, BG1, BG3 | My Loans Page, Loan Status. |
+| [modified] R11 | F4 | FR | The system shall send a notification through the university's notification interface to remind borrowers 24 hours before their return deadline and every day after the deadline if the item has not been returned. | Problem 3, BG3, Scope-Hints 5 | Notifications Panel, Return Reminders. |
 | R12 | F4 | NFR | The system shall update any changes in equipment status in the catalogue within 3 seconds under normal load so users can check the current availability of items. | BG1, BG2 | Catalogue page, Equipment availability status. |
 
 
